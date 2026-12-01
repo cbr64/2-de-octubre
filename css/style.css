@@ -204,6 +204,9 @@ strong { color: var(--color-accent); }
 .prose .text-link { margin-top: var(--space-6); font-size: var(--text-body); }
 .section-dark { background: var(--color-ink); color: var(--color-paper); }
 .section-dark .caption { color: var(--color-paper); }
+.section-particles { position: relative; isolation: isolate; background: var(--color-paper); color: var(--color-ink); }
+.particles { position: absolute; inset: 0; z-index: -1; display: flex; justify-content: center; overflow: clip; pointer-events: none; }
+.particles canvas { position: sticky; top: 0; flex: none; align-self: flex-start; display: block; }
 .voices { margin-block: var(--space-16); padding: 0; list-style: none; font-family: var(--font-editorial); font-size: var(--text-heading); }
 .voices li { padding-block: var(--space-8); border-bottom: var(--border-width) solid var(--color-dark-line); }
 .voices span { display: inline-block; }

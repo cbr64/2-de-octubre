@@ -14,7 +14,8 @@ Abre `http://localhost:5173`. La cámara requiere localhost o HTTPS, permiso del
 - `js/photo-gate.js`: acceso con foto de archivo o cámara, validación y liberación de la cámara.
 - `js/scroll-effects.js`: progreso, sección activa y control de las animaciones CSS.
 - `js/script.js`: composición del flujo y un único ciclo RAF con Lenis.
-- `vendor/`: Lenis **1.3.17**, servido localmente con su licencia MIT.
+- `js/particles.js`: sketch p5 (modo instancia) de partículas blancas sobre negro en `#voces`; se disparan al entrar la sección al viewport y el ciclo se pausa fuera de ella.
+- `vendor/`: Lenis **1.3.17** (MIT) y p5.js **1.11.3** (LGPL 2.1), servidos localmente con sus licencias.
 
 El JavaScript propio usa sintaxis ES5 y composición por constructores/prototipos. Lenis es una dependencia externa con su propia sintaxis moderna; esta base requiere navegadores actuales para `dialog`, `getUserMedia`, `canvas.toBlob` y Web Animations. ES5 describe la sintaxis del código propio, no compatibilidad con Internet Explorer.
 
