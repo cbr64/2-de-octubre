@@ -289,7 +289,9 @@
     this.currentPhoto = this.pendingPhoto || this.currentPhoto;
     this.pendingPhoto = null;
     this.entered = true;
-    document.dispatchEvent(new CustomEvent('profile:ready', { detail: { url: this.currentPhoto } }));
+    document.dispatchEvent(new CustomEvent('profile:ready', {
+      detail: { url: this.currentPhoto, name: this.nameInput.value, birth: this.birthInput.value }
+    }));
     if (previous && previous !== this.currentPhoto && previous !== this.fallbackPhoto) { URL.revokeObjectURL(previous); }
     this.dialog.close();
   };

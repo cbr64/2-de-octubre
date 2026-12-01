@@ -121,10 +121,7 @@
     if (entered) { effects.start(); }
   });
   document.addEventListener('profile:ready', function (event) {
-    var closing = document.getElementById('closing-photo');
     document.getElementById('profile-photo').src = event.detail.url;
-    closing.src = event.detail.url;
-    closing.hidden = false;
     editPhoto.hidden = false;
     document.querySelector('.site-header').classList.add('has-profile');
     if (!entered) {

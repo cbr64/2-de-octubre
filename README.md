@@ -15,7 +15,10 @@ Abre `http://localhost:5173`. La cámara requiere localhost o HTTPS, permiso del
 - `js/scroll-effects.js`: progreso, sección activa y control de las animaciones CSS.
 - `js/script.js`: composición del flujo y un único ciclo RAF con Lenis.
 - `js/particles.js`: sketch p5 (modo instancia) de partículas blancas sobre negro en `#voces`; se disparan al entrar la sección al viewport y el ciclo se pausa fuera de ella.
-- `vendor/`: Lenis **1.3.17** (MIT) y p5.js **1.11.3** (LGPL 2.1), servidos localmente con sus licencias.
+- `js/poster.js`: sketch p5 (modo instancia) del cartel «Se busca» en `#presente`, en formato historia de Instagram (1080 × 1920). Compone la credencial con foto, nombre y fecha de nacimiento, y un QR al sitio. Exporta un PNG para **Descargar** o **Compartir** (Web Share API con archivo; si no está disponible, descarga el cartel). Solo redibuja cuando cambia el perfil.
+- `vendor/`: Lenis **1.3.17** (MIT), p5.js **1.11.3** (LGPL 2.1) y qrcode-generator **2.0.4** (MIT), servidos localmente con sus licencias.
+
+El QR apunta a la URL actual de la página. Para publicar, define la URL final en `data-share-url` del elemento `[data-poster]` en `index.html`.
 
 El JavaScript propio usa sintaxis ES5 y composición por constructores/prototipos. Lenis es una dependencia externa con su propia sintaxis moderna; esta base requiere navegadores actuales para `dialog`, `getUserMedia`, `canvas.toBlob` y Web Animations. ES5 describe la sintaxis del código propio, no compatibilidad con Internet Explorer.
 

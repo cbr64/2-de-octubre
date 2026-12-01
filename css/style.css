@@ -64,7 +64,8 @@
   --gate-width: 80rem;
   --portrait-size: 9rem;
   --avatar-size: 2.5rem;
-  --closing-portrait-size: 7rem;
+  --poster-width: 24rem;
+  --poster-ratio: 9 / 16;
   --control-size: 2.75rem;
   --border-width: 1px;
   --border-base: var(--border-width) solid var(--color-line);
@@ -212,7 +213,11 @@ strong { color: var(--color-accent); }
 .voices span { display: inline-block; }
 .section-final { display: grid; justify-items: center; align-content: center; gap: var(--space-8); text-align: center; }
 .section-final > .eyebrow { margin-bottom: var(--space-4); }
-.closing-portrait img { width: var(--closing-portrait-size); height: var(--closing-portrait-size); border-radius: var(--radius-round); }
+.poster { display: grid; gap: var(--space-3); justify-items: center; width: min(100%, var(--poster-width)); margin: 0; }
+.poster-canvas { width: 100%; aspect-ratio: var(--poster-ratio); border: var(--border-base); background: var(--color-paper); }
+/* p5 fija el tamaño del canvas en píxeles; aquí se escala al contenedor. */
+.poster-canvas canvas { display: block; width: 100% !important; height: 100% !important; }
+.poster-actions { justify-content: center; }
 .site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4); padding: var(--space-8) var(--page-gutter); font-size: var(--text-caption); }
 .scroll-progress { position: fixed; inset: auto 0 0; z-index: var(--layer-header); display: block; width: 100%; height: var(--progress-height); appearance: none; border: 0; background: transparent; color: var(--color-accent); }
 .scroll-progress::-webkit-progress-bar { background: transparent; }

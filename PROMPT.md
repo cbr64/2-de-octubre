@@ -9,3 +9,11 @@ Para javascript ocupa ES5, no ocupes estilos inline, todo el css tiene que ser m
 --
 
 Prepara un elemento canvas con p5, un sketch que mida el ancho y alto de pantalla, prepara partículas de color blanco, sobre fondo negro y las partículas tienen que dispararse, o empezar a caer cuando entre el elemento #voces entre al viewport .
+
+--
+Al final prepara un sketch en p5, con radio aspecto de historia de isntagram, genera una composición de poster para poder crear un aviso de se busca con la credencial de la persona, que tenga de título:
+2 de Octubre No se Olvida.
+Se Busca
+Nombre y foto der persona (Credencial)
+Código QR que te invite a visitar el sitio.
+Y botón de descarga y comparte.

@@ -13,6 +13,8 @@
     <script src="js/scroll-effects.js" defer></script>
     <script src="js/script.js" defer></script>
     <script src="js/particles.js" defer></script>
+    <script src="vendor/qrcode.js" defer></script>
+    <script src="js/poster.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#inicio">Saltar al contenido</a>
@@ -173,9 +175,17 @@
         </section>
 
         <section class="section section-final" id="presente" aria-labelledby="presente-title">
-          <p class="eyebrow">Aqui poner el se busca con el nombre y la foto</p>
-          <div class="closing-portrait" data-scroll-track><img id="closing-photo" alt="Tu rostro en este recorrido de memoria" width="112" height="112" data-motion="parallax" hidden></div>
+          <p class="eyebrow">Se busca</p>
           <div data-scroll-track><h2 id="presente-title" data-motion="reveal">La memoria<br>continúa contigo.</h2></div>
+          <figure class="poster">
+            <div class="poster-canvas" data-poster data-share-url="" role="img" aria-label="Cartel «Se busca» con tu credencial y un código QR al sitio."></div>
+            <figcaption class="caption">Formato historia · 1080 × 1920 px</figcaption>
+          </figure>
+          <div class="button-row poster-actions">
+            <button class="button button-primary" id="poster-download" type="button" disabled>Descargar</button>
+            <button class="button button-secondary" id="poster-share" type="button" disabled>Compartir</button>
+          </div>
+          <p class="status" id="poster-status" role="status" aria-live="polite" aria-atomic="true"></p>
           <p class="intro">¿Qué significa para ti no olvidar?</p>
           <a class="text-link" href="#inicio">Volver al inicio</a>
         </section>
