@@ -1,30 +1,44 @@
 @font-face {
-  font-family: "JMH Typewriter";
-  src: url("../fonts/JMH%20Typewriter.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
+    font-family: 'jmh_typewriterbold';
+    src: url('../fonts/') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+
 }
+
+
+
 
 @font-face {
-  font-family: "JMH Typewriter";
-  src: url("../fonts/JMH%20Typewriter-Bold.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
+    font-family: 'jmh_typewriterregular';
+    src: url('../fonts/jmh_typewriter-webfont.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+
 }
 
-/* Foundations: override these tokens to change the whole experience. */
+
+
+
+@font-face {
+    font-family: 'universbold';
+    src: url('../fonts/univers-bold-webfont.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+
+}
+
 :root {
   --color-paper: #000000;
   --color-ink: #ffffff;
   --color-muted: #b3b3b3;
   --color-line: #383838;
-  --color-accent: #e53935;
+  --color-accent: #ff0000;
   --color-on-accent: #ffffff;
   --color-dark-line: #525252;
   --font-body: "JMH Typewriter", "Courier New", monospace;
   --font-editorial: "JMH Typewriter", "Courier New", monospace;
+  --font-heading: "Univers Bold", "Arial", sans-serif;
   --text-caption: 0.875rem;
   --text-body: 1rem;
   --text-intro: clamp(1.125rem, 2vw, 1.5rem);
@@ -75,7 +89,7 @@ html { color-scheme: dark; scroll-padding-top: var(--space-16); }
 body { margin: 0; background: var(--color-paper); color: var(--color-ink); font: 700 var(--text-body)/var(--leading-body) var(--font-body); }
 body.is-gated { overflow: hidden; }
 h1, h2, p, ul { margin: 0; }
-h1, h2 { font-weight: 700; font-size: var(--text-heading); line-height: var(--leading-heading); letter-spacing: var(--tracking-heading); text-wrap: balance; }
+h1, h2 { font-family: var(--font-heading); font-weight: 700; font-size: var(--text-heading); line-height: var(--leading-heading); letter-spacing: var(--tracking-heading); text-wrap: balance; }
 a { color: inherit; text-underline-offset: var(--space-1); }
 button, input { font: inherit; }
 button, label { -webkit-tap-highlight-color: transparent; }
@@ -96,7 +110,7 @@ strong { color: var(--color-accent); }
 .skip-link:focus { transform: translateY(0); }
 .no-script { margin: var(--page-gutter); }
 
-/* Intro scene */
+/* este es pa la escena de la intro */
 .preloader.is-intro .gate-layout { visibility: hidden; opacity: 0; }
 .gate-layout { position: relative; z-index: 1; opacity: 1; transition: opacity 450ms ease; }
 .intro-scene { position: fixed; inset: 0; z-index: 2; display: grid; place-items: center; padding: var(--page-gutter); background: #000; color: #fff; text-align: center; }
@@ -121,7 +135,7 @@ strong { color: var(--color-accent); }
   100% { opacity: 0; }
 }
 
-/* Photo gate */
+/* credencial */
 .preloader { isolation: isolate; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: var(--page-gutter); border: 0; background: transparent; color: var(--color-ink); overflow-y: auto; }
 .preloader::before { position: fixed; inset: 0; z-index: 0; background: rgb(0 0 0 / 45%); content: ""; pointer-events: none; }
 .preloader::backdrop { background: var(--color-paper); }
@@ -161,7 +175,7 @@ strong { color: var(--color-accent); }
 .skip-profile-button { justify-self: start; }
 .skip-profile-button:hover { background: transparent; color: var(--color-ink); }
 
-/* Navigation and static document */
+/* header */
 .site-header { position: sticky; top: 0; z-index: var(--layer-header); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-6); padding: var(--space-4) var(--page-gutter); border-bottom: var(--border-base); background: rgb(0 0 0 / 72%); }
 .wordmark { font-weight: bold; text-decoration: none; }
 .wordmark span { display: block; font-size: var(--text-caption); font-weight: normal; color: var(--color-muted); }
@@ -172,10 +186,16 @@ strong { color: var(--color-accent); }
 .profile-button img { width: var(--avatar-size); height: var(--avatar-size); }
 .section { min-height: 85svh; max-width: var(--content-width); margin-inline: auto; padding: var(--section-space) var(--page-gutter); border-bottom: var(--border-base); }
 .section > .eyebrow { margin-bottom: var(--space-16); }
-.section-hero { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-16); min-height: calc(100svh - var(--space-16)); max-width: none; background: var(--color-paper); }
+.section-hero { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-16); min-height: calc(100svh - var(--space-16)); max-width: none; background: var(--color-paper); text-align: center; }
+.section-hero > .eyebrow { text-align: left; }
+.section-hero .section-bottom { justify-content: center; }
 .section-hero::before { position: absolute; inset: calc(-1 * var(--header-height, 0px)) 0 0; z-index: -1; background: rgb(0 0 0 / 45%); content: ""; }
 .hero-video { position: absolute; inset: calc(-1 * var(--header-height, 0px)) 0 0; z-index: -2; width: 100%; height: calc(100% + var(--header-height, 0px)); object-fit: cover; pointer-events: none; }
 .section-context { background-image: linear-gradient(rgb(0 0 0 / 65%), rgb(0 0 0 / 65%)), url("../img/plazatresculturas.webp"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+.invasion-militar { position: relative; isolation: isolate; overflow: hidden; background: var(--color-paper); color: var(--color-ink); }
+.invasion-militar::before { position: absolute; inset: 0; z-index: -1; background: rgb(0 0 0 / 55%); content: ""; }
+.invasion-militar-video { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.invasion-militar > *:not(.invasion-militar-video) { position: relative; z-index: 1; }
 .display-title { font-size: var(--text-display); }
 .section-bottom { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-8); }
 .section-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--space-16); align-items: start; }
@@ -196,7 +216,7 @@ strong { color: var(--color-accent); }
 .scroll-progress::-webkit-progress-value { background: var(--color-accent); }
 .scroll-progress::-moz-progress-bar { background: var(--color-accent); }
 
-/* All motion geometry lives here. JS only seeks paused CSS animations. */
+/* movimiento (JS only seeks paused CSS animations.) */
 .has-motion [data-motion="reveal"] { opacity: 0; transform: translateY(var(--motion-y-reveal)); transition: opacity var(--motion-duration) var(--motion-ease), transform var(--motion-duration) var(--motion-ease); }
 .has-motion [data-motion="reveal"].is-visible { opacity: 1; transform: translateY(0); }
 .has-motion [data-motion="parallax"], .has-motion [data-motion="reverse"] { animation-duration: var(--scroll-timeline-duration); animation-timing-function: linear; animation-fill-mode: both; animation-play-state: paused; }
@@ -205,7 +225,7 @@ strong { color: var(--color-accent); }
 @keyframes move-y { from { transform: translateY(var(--motion-y-start)); } to { transform: translateY(var(--motion-y-end)); } }
 @keyframes move-y-reverse { from { transform: translateY(var(--motion-y-end)); } to { transform: translateY(var(--motion-y-start)); } }
 
-/* Lenis base rules, kept in the same stylesheet. */
+/* reglas del lenis xd */
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }

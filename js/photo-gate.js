@@ -1,4 +1,4 @@
-/* ES5 application code. Camera/image APIs require a modern browser. */
+/* todo esto es para la parte de antes de comenzar, la camara y así */
 (function (window, document) {
   'use strict';
 
