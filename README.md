@@ -13,8 +13,9 @@ Abre `http://localhost:5173`. La cámara requiere localhost o HTTPS, permiso del
 - `css/style.css`: todos los estilos, tokens en `:root` y movimientos en Y.
 - `js/photo-gate.js`: acceso con foto de archivo o cámara, validación y liberación de la cámara.
 - `js/scroll-effects.js`: progreso, sección activa y control de las animaciones CSS.
-- `js/script.js`: composición del flujo y un único ciclo RAF con Lenis.
-- `js/particles.js`: sketch p5 (modo instancia) de partículas blancas sobre negro en `#voces`; se disparan al entrar la sección al viewport y el ciclo se pausa fuera de ella.
+- `js/script.js`: composición del flujo y un único ciclo RAF con Lenis; videos de fondo limitados al viewport y música con crossfade en `#voces`.
+- `footage/`: videos MP4 sin sonido. `audio/` contiene `audiofondo_1.mp3` y `audiofondo_2.mp3`; la primera pista inicia al entrar y se funde a la segunda cuando `#voces` entra al viewport. La segunda continúa en las secciones siguientes y, al regresar por encima de `#voces`, vuelve gradualmente a la primera.
+- `js/particles.js`: sketch p5 (modo instancia) con dos bengalas grandes en `#voces`; caen desde arriba con glow y flicker, cambian de blanco a rojo y se apagan al llegar al fondo. El ciclo se repite mientras la sección está visible y se pausa fuera del viewport.
 - `js/poster.js`: sketch p5 (modo instancia) del cartel «Se busca» en `#presente`, en formato historia de Instagram (1080 × 1920). Compone la credencial con foto, nombre y fecha de nacimiento, y un QR al sitio. Exporta un PNG para **Descargar** o **Compartir** (Web Share API con archivo; si no está disponible, descarga el cartel). Solo redibuja cuando cambia el perfil.
 - `vendor/`: Lenis **1.3.17** (MIT), p5.js **1.11.3** (LGPL 2.1) y qrcode-generator **2.0.4** (MIT), servidos localmente con sus licencias.
 

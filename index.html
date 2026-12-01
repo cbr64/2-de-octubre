@@ -21,7 +21,7 @@
 
     <dialog class="preloader" id="preloader" aria-labelledby="gate-title" aria-describedby="gate-description" data-lenis-prevent>
       <video class="gate-video" id="hero-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
-        <source src="footage/fondoinicio.webm" type="video/webm">
+        <source src="footage/fondoinicio.mp4" type="video/mp4">
       </video>
       <button class="sound-toggle" id="sound-toggle" type="button" aria-label="Desactivar sonido" aria-pressed="true">
         <svg class="sound-icon sound-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -76,8 +76,10 @@
     </dialog>
 
     <div id="site">
+      <audio id="background-audio-1" src="audio/audiofondo_1.mp3" loop preload="none"></audio>
+      <audio id="background-audio-2" src="audio/audiofondo_2.mp3" loop preload="none"></audio>
       <header class="site-header">
-        <a class="wordmark" href="#inicio" aria-label="2 de octubre, inicio">2 de octubre<span>Memoria colectiva</span></a>
+        <a class="wordmark" href="#inicio" aria-label="2 de octubre, inicio">2 de octubre<span>Ni perdón, ni olvido.</span></a>
         <nav aria-label="Navegación principal">
           <ul class="navigation">
             <li><a href="#inicio" aria-current="location">Inicio</a></li>
@@ -110,7 +112,7 @@
 
         <!-- Seccion de invasión militar a CU -->
         <section class="section invasion-militar" id="invasion-militar" aria-labelledby="invasion-militar-title">
-          <video class="invasion-militar-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1">
+          <video class="invasion-militar-video" data-viewport-video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
             <source src="footage/fondomilitarescu.mp4" type="video/mp4">
           </video>
           <p class="eyebrow">¿Porqué manifestamos?</p>
@@ -147,6 +149,9 @@
         </section>
 
         <section class="section section-particles" id="voces" aria-labelledby="voces-title">
+          <video class="vengala-video" data-viewport-video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+            <source src="footage/vengalafondo.mp4" type="video/mp4">
+          </video>
           <div class="particles" data-particles aria-hidden="true"></div>
           <p class="eyebrow">Aqui poner la parte de la vengala</p>
           <div data-scroll-track>
@@ -175,11 +180,10 @@
         </section>
 
         <section class="section section-final" id="presente" aria-labelledby="presente-title">
-          <p class="eyebrow">Se busca</p>
+
           <div data-scroll-track><h2 id="presente-title" data-motion="reveal">La memoria<br>continúa contigo.</h2></div>
           <figure class="poster">
             <div class="poster-canvas" data-poster data-share-url="" role="img" aria-label="Cartel «Se busca» con tu credencial y un código QR al sitio."></div>
-            <figcaption class="caption">Formato historia · 1080 × 1920 px</figcaption>
           </figure>
           <div class="button-row poster-actions">
             <button class="button button-primary" id="poster-download" type="button" disabled>Descargar</button>

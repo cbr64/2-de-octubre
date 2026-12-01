@@ -1,187 +1,169 @@
 (function (window, document) {
   'use strict';
 
-  /*
-   * Bengala: partículas blancas sobre fondo negro, en un canvas p5 del tamaño
-   * de la pantalla. Se disparan desde abajo cuando #voces entra al viewport y,
-   * al salir por el borde inferior, siguen cayendo desde arriba como ceniza.
-   */
-  var CONFIG = {
-    trigger: 'voces',
-    rootMargin: '0px 0px -20% 0px',
-    areaPerParticle: 4000,
-    minParticles: 120,
-    maxParticles: 480,
-    maxPixelDensity: 2,
-    gravity: 0.00018,
-    launchSpread: 0.0025,
-    launchDelay: 45,
-    apexMin: 0.35,
-    apexMax: 0.95,
-    drag: 0.985,
-    fallSpeed: 0.0035,
-    sizeMin: 1,
-    sizeMax: 2.6,
-    streak: 1.6
-  };
-
-  var section = document.getElementById(CONFIG.trigger);
+  var section = document.getElementById('voces');
   var container = section ? section.querySelector('[data-particles]') : null;
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   if (!section || !container || typeof window.p5 !== 'function') { return; }
 
-  function Particle(p) {
+  function Flare(p, index) {
     this.p = p;
-    this.x = 0;
-    this.y = 0;
-    this.vx = 0;
-    this.vy = 0;
-    this.delay = 0;
-    this.size = p.random(CONFIG.sizeMin, CONFIG.sizeMax);
-    this.alpha = p.random(150, 255);
-    this.falling = false;
+    this.index = index;
+    this.started = false;
+    this.finished = false;
+    this.delay = index * 450;
+    this.elapsed = 0;
+    this.fadeElapsed = 0;
+    this.duration = p.random(2800, 3600);
+    this.flicker = 1;
   }
 
-  Particle.prototype.fire = function () {
-    var p = this.p;
-    var g = CONFIG.gravity * p.height;
-    var apex = p.random(CONFIG.apexMin, CONFIG.apexMax) * p.height;
-    this.x = p.width / 2 + p.random(-12, 12);
-    this.y = p.height + this.size;
-    this.vx = p.randomGaussian(0, CONFIG.launchSpread * p.width);
-    this.vy = -Math.sqrt(2 * g * apex);
-    this.delay = Math.floor(p.random(CONFIG.launchDelay));
-    this.falling = false;
+  Flare.prototype.start = function () {
+    this.started = true;
+    this.finished = false;
+    this.elapsed = 0;
+    this.fadeElapsed = 0;
+    this.delay = this.index * 450;
+    this.duration = this.p.random(2800, 3600);
   };
 
-  Particle.prototype.drop = function (anywhere) {
-    var p = this.p;
-    this.x = p.random(p.width);
-    this.y = anywhere ? p.random(p.height) : -p.random(p.height * 0.5) - this.size;
-    this.vx = p.random(-0.3, 0.3);
-    this.vy = p.random(0.3, 1) * CONFIG.fallSpeed * p.height;
-    this.delay = 0;
-    this.falling = true;
+  Flare.prototype.reset = function () {
+    this.started = false;
+    this.finished = false;
+    this.elapsed = 0;
+    this.fadeElapsed = 0;
   };
 
-  Particle.prototype.update = function () {
-    var p = this.p;
-    var terminal = CONFIG.fallSpeed * p.height;
+  Flare.prototype.update = function (delta) {
+    if (!this.started || this.finished) { return; }
     if (this.delay > 0) {
-      this.delay -= 1;
+      this.delay = Math.max(0, this.delay - delta);
       return;
     }
-    this.vy += CONFIG.gravity * p.height;
-    this.vx *= CONFIG.drag;
-    if (this.vy > terminal) { this.vy = terminal; }
-    this.x += this.vx;
-    this.y += this.vy;
-    if (this.y > p.height + this.size * 4) { this.drop(false); }
+    this.flicker = this.p.random(0.72, 1.12);
+    if (this.elapsed < this.duration) {
+      this.elapsed = Math.min(this.duration, this.elapsed + delta);
+    } else {
+      this.fadeElapsed += delta;
+      if (this.fadeElapsed >= 1400) { this.finished = true; }
+    }
   };
 
-  Particle.prototype.draw = function () {
+  Flare.prototype.draw = function () {
     var p = this.p;
-    var flicker;
-    if (this.delay > 0) { return; }
-    flicker = this.falling ? this.alpha : this.alpha * p.random(0.6, 1);
-    p.stroke(255, flicker);
-    p.strokeWeight(this.size);
-    p.line(this.x, this.y, this.x - this.vx * CONFIG.streak, this.y - this.vy * CONFIG.streak);
+    var progress;
+    var eased;
+    var radius;
+    var x;
+    var y;
+    var alpha;
+    var color;
+    var red;
+    var green;
+    var blue;
+    var context;
+    if (!this.started || this.finished || this.delay > 0) { return; }
+
+    progress = Math.min(1, this.elapsed / this.duration);
+    eased = progress * progress;
+    radius = Math.max(12, Math.min(24, p.width * 0.04));
+    x = p.width * (this.index === 0 ? 0.35 : 0.65) +
+      Math.sin(progress * Math.PI * 2) * p.width * 0.018;
+    y = -radius * 2 + (p.height - radius * 1.25 + radius * 2) * eased;
+    alpha = this.elapsed >= this.duration ? Math.max(0, 1 - this.fadeElapsed / 1400) : 1;
+    color = p.lerpColor(p.color(255), p.color(255, 0, 0), progress);
+    red = p.red(color);
+    green = p.green(color);
+    blue = p.blue(color);
+    context = p.drawingContext;
+    context.save();
+    context.globalCompositeOperation = 'lighter';
+    context.shadowColor = 'rgba(' + red + ',' + green + ',' + blue + ',' + alpha + ')';
+    context.shadowBlur = radius * 2.2 * this.flicker;
+    p.noStroke();
+    p.fill(red, green, blue, 22 * alpha);
+    p.ellipse(x, y, radius * 6 * this.flicker, radius * 6 * this.flicker);
+    p.fill(red, green, blue, 58 * alpha);
+    p.ellipse(x, y, radius * 3.5 * this.flicker, radius * 3.5 * this.flicker);
+    p.fill(red, green, blue, 180 * alpha);
+    p.ellipse(x, y, radius * 1.6, radius * 2.2);
+    p.fill(red, green, blue, 255 * alpha);
+    p.ellipse(x, y, radius * 0.75, radius * 1.1);
+    context.restore();
   };
 
   function sketch(p) {
-    var particles = [];
+    var flares = [];
     var ready = false;
-    var fired = false;
     var visible = false;
+    var started = false;
 
-    function targetCount() {
-      var count = Math.round((p.width * p.height) / CONFIG.areaPerParticle);
-      return Math.max(CONFIG.minParticles, Math.min(CONFIG.maxParticles, count));
+    function start() {
+      var i;
+      started = true;
+      for (i = 0; i < flares.length; i += 1) { flares[i].start(); }
     }
 
-    function populate() {
-      var count = targetCount();
-      var particle;
-      while (particles.length < count) {
-        particle = new Particle(p);
-        if (fired || reduced.matches) { particle.drop(true); }
-        particles.push(particle);
+    function allFinished() {
+      var i;
+      for (i = 0; i < flares.length; i += 1) {
+        if (!flares[i].finished) { return false; }
       }
-      particles.length = count;
-    }
-
-    function render() {
-      var i;
-      p.background(0);
-      for (i = 0; i < particles.length; i += 1) { particles[i].draw(); }
-    }
-
-    function fire() {
-      var i;
-      fired = true;
-      for (i = 0; i < particles.length; i += 1) { particles[i].fire(); }
-    }
-
-    function scatter() {
-      var i;
-      fired = true;
-      for (i = 0; i < particles.length; i += 1) { particles[i].drop(true); }
+      return true;
     }
 
     function syncLoop() {
       if (!ready) { return; }
-      if (visible && fired && !reduced.matches) { p.loop(); }
-      else {
-        p.noLoop();
-        p.redraw();
-      }
+      if (visible && started && !reduced.matches && allFinished()) { start(); }
+      if (visible && started && !reduced.matches) { p.loop(); }
+      else { p.noLoop(); p.redraw(); }
     }
 
     p.setup = function () {
-      p.pixelDensity(Math.min(CONFIG.maxPixelDensity, window.devicePixelRatio || 1));
+      var i;
+      p.pixelDensity(Math.min(2, window.devicePixelRatio || 1));
       p.createCanvas(p.windowWidth, p.windowHeight);
-      p.noFill();
-      populate();
+      for (i = 0; i < 2; i += 1) { flares.push(new Flare(p, i)); }
       ready = true;
       syncLoop();
     };
 
     p.draw = function () {
       var i;
-      if (!fired) {
-        p.background(0);
-        return;
-      }
+      var delta = Math.min(p.deltaTime, 50);
+      p.clear();
+      if (!started || reduced.matches) { return; }
       if (p.isLooping()) {
-        for (i = 0; i < particles.length; i += 1) { particles[i].update(); }
+        for (i = 0; i < flares.length; i += 1) { flares[i].update(delta); }
       }
-      render();
+      for (i = 0; i < flares.length; i += 1) { flares[i].draw(); }
+      if (visible && allFinished()) { start(); }
     };
 
     p.windowResized = function () {
       p.resizeCanvas(p.windowWidth, p.windowHeight);
-      populate();
       syncLoop();
     };
 
     p.setVisible = function (isVisible) {
       visible = isVisible;
-      if (visible && !fired) {
-        if (reduced.matches) { scatter(); }
-        else { fire(); }
-      }
+      if (visible && !started && !reduced.matches) { start(); }
       syncLoop();
     };
 
     reduced.addEventListener('change', function () {
-      if (reduced.matches && fired) { scatter(); }
+      if (reduced.matches) {
+        started = false;
+        flares.forEach(function (flare) { flare.reset(); });
+      } else if (visible && !started) {
+        start();
+      }
       syncLoop();
     });
   }
 
-  function start() {
+  function startSketch() {
     var instance = new window.p5(sketch, container);
     var observer;
 
@@ -191,9 +173,9 @@
     }
     observer = new window.IntersectionObserver(function (entries) {
       instance.setVisible(entries[0].isIntersecting);
-    }, { rootMargin: CONFIG.rootMargin });
+    }, { rootMargin: '0px 0px -20% 0px' });
     observer.observe(section);
   }
 
-  start();
+  startSketch();
 }(window, document));
