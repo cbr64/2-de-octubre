@@ -33,8 +33,13 @@
     this.status.classList.toggle('is-error', Boolean(error));
   };
 
+  PhotoGate.prototype.hasProfileData = function () {
+    var hasPhoto = this.pendingPhoto || (this.currentPhoto && this.currentPhoto !== this.fallbackPhoto);
+    return Boolean(this.nameInput.value.trim() || this.birthInput.value || hasPhoto);
+  };
+
   PhotoGate.prototype.updateEnterButton = function () {
-    this.enterButton.disabled = this.busy || !(this.currentPhoto || this.pendingPhoto) || !this.form.checkValidity();
+    this.enterButton.disabled = this.busy || !this.hasProfileData();
   };
 
   PhotoGate.prototype.fitName = function () {
@@ -192,9 +197,7 @@
       self.pendingPhoto = URL.createObjectURL(blob);
       self.showPreview();
       self.updateEnterButton();
-      self.message(self.form.checkValidity()
-        ? 'Tu foto está lista. Ya puedes continuar.'
-        : 'Foto lista. Completa tu nombre y fecha de nacimiento para continuar.');
+      self.message('Tu foto está lista. Ya puedes continuar.');
     }, 'image/jpeg', 0.85);
   };
 
@@ -285,12 +288,12 @@
 
   PhotoGate.prototype.enter = function () {
     var previous = this.currentPhoto;
-    if (this.busy || !(this.pendingPhoto || this.currentPhoto) || !this.form.checkValidity()) { return; }
-    this.currentPhoto = this.pendingPhoto || this.currentPhoto;
+    if (this.busy || !this.hasProfileData()) { return; }
+    this.currentPhoto = this.pendingPhoto || this.currentPhoto || this.fallbackPhoto;
     this.pendingPhoto = null;
     this.entered = true;
     document.dispatchEvent(new CustomEvent('profile:ready', {
-      detail: { url: this.currentPhoto, name: this.nameInput.value, birth: this.birthInput.value }
+      detail: { url: this.currentPhoto, name: this.nameInput.value.trim(), birth: this.birthInput.value }
     }));
     if (previous && previous !== this.currentPhoto && previous !== this.fallbackPhoto) { URL.revokeObjectURL(previous); }
     this.dialog.close();

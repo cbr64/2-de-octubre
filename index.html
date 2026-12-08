@@ -11,10 +11,10 @@
     <script src="vendor/p5.min.js" defer></script>
     <script src="js/photo-gate.js" defer></script>
     <script src="js/scroll-effects.js" defer></script>
-    <script src="js/script.js" defer></script>
     <script src="js/particles.js" defer></script>
     <script src="vendor/qrcode.js" defer></script>
     <script src="js/poster.js" defer></script>
+    <script src="js/script.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#inicio">Saltar al contenido</a>
@@ -35,13 +35,21 @@
         </svg>
       </button>
       <div class="intro-scene" id="intro-scene">
-        <p id="intro-message" role="status" aria-live="polite">Se recomienda el uso de volumen para una mejor experiencia</p>
+        <div class="intro-content">
+          <p id="intro-message" role="status" aria-live="polite">Se recomienda el uso de volumen para una mejor experiencia</p>
+          <div class="intro-loader" id="intro-loader">
+            <div class="intro-progress" id="intro-progress" role="progressbar" aria-label="Carga de recursos" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span class="intro-progress-fill" id="intro-progress-fill"></span>
+            </div>
+            <span class="intro-progress-percent" id="intro-progress-percent">0%</span>
+          </div>
+          <p class="intro-load-status" id="intro-load-status" aria-live="polite" hidden></p>
+        </div>
       </div>
       <form class="gate-layout" id="photo-form">
         <div class="gate-form">
-          <p class="eyebrow">Antes de comenzar</p>
           <h2 id="gate-title">Dale un rostro<br>a la memoria.</strong></h2>
-          <p id="gate-description">Completa tu credencial con una foto, tu nombre y fecha de nacimiento, o continúa sin compartir tus datos.</p>
+          <p id="gate-description">Agrega una foto, tu nombre o tu fecha de nacimiento. Lo que falte quedará en blanco; también puedes continuar sin compartir datos.</p>
           <div class="button-row">
             <label class="button button-secondary file-button" for="photo-input">Elegir foto
               <input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-help photo-status">
@@ -65,10 +73,10 @@
               <video class="portrait camera-preview" id="camera-preview" autoplay playsinline muted aria-label="Vista previa de la cámara en la credencial" hidden></video>
             </div>
             <div class="credential-name-box">
-              <textarea class="credential-name" id="credential-name" name="fullName" rows="2" maxlength="150" required autocomplete="name" aria-label="Nombre, máximo 150 caracteres" placeholder="Tu nombre"></textarea>
+              <textarea class="credential-name" id="credential-name" name="fullName" rows="2" maxlength="150" autocomplete="name" aria-label="Nombre, máximo 150 caracteres" placeholder="Tu nombre"></textarea>
             </div>
             <div class="credential-birth-box">
-              <input class="credential-birth" id="credential-birth" name="birthDate" type="date" required autocomplete="bday" aria-label="Fecha de nacimiento">
+              <input class="credential-birth" id="credential-birth" name="birthDate" type="date" autocomplete="bday" aria-label="Fecha de nacimiento">
             </div>
           </div>
         </div>
@@ -78,6 +86,8 @@
     <div id="site">
       <audio id="background-audio-1" src="audio/audiofondo_1.mp3" loop preload="none"></audio>
       <audio id="background-audio-2" src="audio/audiofondo_2.mp3" loop preload="none"></audio>
+      <audio id="hover-audio" src="audio/type.wav" preload="none"></audio>
+      <audio id="click-audio" src="audio/click.wav" preload="none"></audio>
       <header class="site-header">
         <a class="wordmark" href="#inicio" aria-label="2 de octubre, inicio">2 de octubre<span>Ni perdón, ni olvido.</span></a>
         <nav aria-label="Navegación principal">
@@ -85,8 +95,8 @@
             <li><a href="#inicio" aria-current="location">Inicio</a></li>
             <li><a href="#invasion-militar">Invasión</a></li>
             <li><a href="#contexto">Manifestación</a></li>
-            <li><a href="#voces">La vengala</a></li>
-            <li><a href="#memoria">blabla</a></li>
+            <li><a href="#voces">La bengala</a></li>
+            <li><a href="#memoria">Represión</a></li>
             <li><a href="#presente">final</a></li>
           </ul>
         </nav>
@@ -102,7 +112,7 @@
         <section class="section section-hero" id="inicio" aria-labelledby="inicio-title" tabindex="-1">
           <p class="eyebrow">Tlatelolco · 1968</p>
           <div data-scroll-track>
-            <h1 class="display-title" id="inicio-title" data-motion="parallax">2 de octubre.<br><span class="accent">No se olvida.</span></h1>
+            <h1 class="display-title" id="inicio-title" data-motion="parallax"><span>2 de octubre</span><br><span class="accent">No se olvida.</span></h1>
           </div>
           <div class="section-bottom">
             <p class="intro">Hoy es 2 de octubre de 1968, <strong>eres un estudiante.</strong><br>
@@ -133,7 +143,6 @@
 
         <!-- Seccion marcha -->
         <section class="section section-context" id="contexto" aria-labelledby="contexto-title">
-          <p class="eyebrow">Manifestación</p>
           <div class="section-grid">
             <div data-scroll-track>
               <h2 id="contexto-title" data-motion="reveal"><strong>Una plaza.<br>Miles de voces.</strong></h2>
@@ -153,35 +162,41 @@
             <source src="footage/vengalafondo.mp4" type="video/mp4">
           </video>
           <div class="particles" data-particles aria-hidden="true"></div>
-          <p class="eyebrow">Aqui poner la parte de la vengala</p>
           <div data-scroll-track>
-            <h2 id="voces-title" data-motion="reveal">Represión</h2>
+            <h2 id="voces-title" data-motion="reveal"><strong>La bengala</strong></h2>
           </div>
           <ul class="voices" aria-label="Las demandas del movimiento">
-            <li data-scroll-track><span data-motion="parallax">WIP.</span></li>
-            <li data-scroll-track><span data-motion="reverse">WIP.</span></li>
-            <li data-scroll-track><span data-motion="parallax">WIP.</span></li>
+            <li class="voices-story" data-scroll-track>
+              <p class="prose" data-motion="parallax">En pocos minutos, la plaza de las tres culturas estaba rodeada de militares a pie, en camiones e incluso en tanques, <strong>estaban rodeados</strong>.</p>
+              <p class="prose" data-motion="parallax">Cerca de las 6 de la tarde, un helicóptero que sobrevolaba la plaza <strong>arrojó una luz verde</strong>, una bengala bastó para acabar con la vida de quienes <strong>sólo intentaban alzar la voz</strong>.</p>
+            </li>
+            <li class="prose voices-centered" data-scroll-track><span data-motion="parallax">Niños, mujeres, estudiantes y obreros <strong>estaban ahí.</strong></span></li>
+            <li class="voices-centered" data-scroll-track><span data-motion="parallax">Cientos o miles <strong>de muertos.</strong></span></li>
           </ul>
-          <p class="caption">Por terminar</p>
         </section>
 
-        <section class="section" id="memoria" aria-labelledby="memoria-title">
-          <p class="eyebrow">Aqui poner la parte de la matanza</p>
+        <section class="section section-memoria" id="memoria" aria-labelledby="memoria-title">
+          <video class="memoria-video" data-viewport-video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+            <source src="footage/finalfondo.mp4" type="video/mp4">
+          </video>
           <div class="section-grid">
-            <div data-scroll-track><h2 id="memoria-title" data-motion="reveal">Recordar es<br>un acto colectivo.</h2></div>
             <div class="prose" data-scroll-track>
-              <div data-motion="reverse">
-                <p>Una fecha puede reunir muchas historias. Acercarnos a ellas es abrir un espacio para escuchar, reflexionar y transmitir.</p>
-                <p>La memoria se mantiene viva cuando la compartimos.</p>
-                <a class="text-link" href="#presente">Continuar al presente</a>
+              <div data-motion="parallax">
+                <p>Un grupo de gente armada y con un guante blanco en la mano izquierda detuvo a más de <strong>2000 estudiantes y maestros</strong>, quienes posteriormente fueron entregados al ejército.</p>
+                <p>Los estudiantes fueron obligados a bajarse los pantalones y voltear a la pared con las manos hacia arriba. Muchos de ellos <strong>fueron golpeados.</strong></p>
+                <p>Aproximadamente a las 8:30 PM se comenzaron a levantar a los heridos y a los cadáveres, hasta la actualidad, <strong>se desconoce la cifra exacta de fallecidos.</strong></p>
               </div>
             </div>
+            <div data-scroll-track><h2 id="memoria-title" data-motion="reveal"><strong>Sin duda, el día</strong><br><strong>más oscuro de México.</strong></h2></div>
           </div>
         </section>
 
         <section class="section section-final" id="presente" aria-labelledby="presente-title">
-
-          <div data-scroll-track><h2 id="presente-title" data-motion="reveal">La memoria<br>continúa contigo.</h2></div>
+          <video class="final-static-video" id="final-static-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+            <source src="footage/estatica.mp4" type="video/mp4">
+          </video>
+          <div data-scroll-track><h2 id="presente-title" data-motion="reveal"><span>También pudiste</span><br><strong>haber sido tú.</strong></h2></div>
+          <p class="intro">Una fecha puede reunir muchas historias. Acercarnos a ellas es abrir un espacio para escuchar, reflexionar y transmitir.</p>
           <figure class="poster">
             <div class="poster-canvas" data-poster data-share-url="" role="img" aria-label="Cartel «Se busca» con tu credencial y un código QR al sitio."></div>
           </figure>
@@ -190,8 +205,7 @@
             <button class="button button-secondary" id="poster-share" type="button" disabled>Compartir</button>
           </div>
           <p class="status" id="poster-status" role="status" aria-live="polite" aria-atomic="true"></p>
-          <p class="intro">¿Qué significa para ti no olvidar?</p>
-          <a class="text-link" href="#inicio">Volver al inicio</a>
+          <p class="text">La memoria se mantiene viva cuando la compartimos.</p>
         </section>
       </main>
 

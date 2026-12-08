@@ -3,9 +3,9 @@
 
   /*
    * Cartel "Se busca" en formato historia de Instagram (9:16, 1080 × 1920).
-   * Sketch p5 en modo instancia que compone la credencial del recorrido
-   * (foto, nombre y fecha de nacimiento), un QR hacia el sitio y lo exporta
-   * como PNG para descargarlo o compartirlo. Dibuja solo cuando cambia algo.
+   * Sketch p5 en modo instancia que compone un cartel con foto y datos,
+   * un QR hacia el sitio y lo exporta como PNG para descargarlo o compartirlo.
+   * Dibuja solo cuando cambia algo.
    */
   var CONFIG = {
     width: 1080,
@@ -14,24 +14,18 @@
     accent: [255, 0, 0],
     muted: 179,
     line: 56,
-    cardInk: [32, 32, 30],
-    fontHeading: 'universbold',
-    fontBody: 'jmh_typewriterregular',
-    template: 'img/credencial.png',
+    fontHeading: 'Univers Bold',
+    fontBody: 'JMH Typewriter',
     fallbackPhoto: 'img/sinfoto.png',
     fileName: 'se-busca-2-de-octubre.png',
     unknownName: 'Nombre desconocido',
     unknownBirth: 'Sin registro',
     grain: 9000,
     seed: 1968,
-    /* Proporciones del hueco de la credencial (mismas que .credential-* en style.css). */
-    card: {
-      tilt: -2,
-      width: 860,
-      top: 805,
-      photo: { x: 0.58, y: 0.202, w: 0.2775, h: 0.448 },
-      name: { x: 0.115, y: 0.456, w: 0.4275, h: 0.156 },
-      birth: { x: 0.115, y: 0.724, w: 0.4275, h: 0.154 }
+    portrait: {
+      width: 400,
+      height: 450,
+      top: 500
     }
   };
 
@@ -62,7 +56,6 @@
   }
 
   function sketch(p) {
-    var template = null;
     var photo = null;
     var qr = null;
     var fontsReady = false;
@@ -76,6 +69,17 @@
 
     function tracking(size) {
       p.drawingContext.letterSpacing = size ? Math.round(size * -0.04) + 'px' : '0px';
+    }
+
+    function drawText(content, x, y) {
+      var context = p.drawingContext;
+      context.save();
+      context.shadowColor = 'rgba(0, 0, 0, 0.9)';
+      context.shadowBlur = 4;
+      context.shadowOffsetX = 0;
+      context.shadowOffsetY = 2;
+      p.text(content, x, y);
+      context.restore();
     }
 
     function fitSize(text, maxWidth, maxSize) {
@@ -109,26 +113,6 @@
       return lines;
     }
 
-    /* Ajusta el texto dentro de una caja: reduce el tamaño hasta que quepa. */
-    function textInBox(text, box, maxSize, maxLines) {
-      var size = maxSize;
-      var lines;
-      var leading;
-      var top;
-      var i;
-      var padX = box.w * 0.04;
-      do {
-        p.textSize(size);
-        lines = wrap(text, box.w - padX * 2);
-        leading = size * 1.25;
-        size -= 1;
-      } while (size > 8 && (lines.length > maxLines || lines.length * leading > box.h * 0.9));
-      top = box.y + (box.h - lines.length * leading) / 2 + leading * 0.78;
-      for (i = 0; i < lines.length; i += 1) {
-        p.text(lines[i], box.x + padX, top + i * leading);
-      }
-    }
-
     /* ---------- capas del cartel ---------- */
 
     function grain() {
@@ -148,9 +132,7 @@
       p.textSize(30);
       p.fill(CONFIG.muted);
       p.textAlign(p.LEFT, p.BASELINE);
-      p.text('TLATELOLCO · 1968', m, 160);
-      p.textAlign(p.RIGHT, p.BASELINE);
-      p.text('MEMORIA COLECTIVA', p.width - m, 160);
+      drawText('TLATELOLCO · 1968', m, 160);
       p.stroke(CONFIG.line);
       p.strokeWeight(2);
       p.line(m, 190, p.width - m, 190);
@@ -167,14 +149,14 @@
       size = Math.min(fitSize('2 de Octubre', inner, 150), fitSize('No se Olvida.', inner, 150));
       p.textSize(size);
       p.fill(255);
-      p.text('2 de Octubre', m, 370);
+      drawText('2 de Octubre', m, 1240);
       p.fill(CONFIG.accent);
-      p.text('No se Olvida.', m, 370 + size * 0.95);
+      drawText('No se Olvida.', m, 1240 + size * 0.95);
       tracking(0);
     }
 
     function band() {
-      var top = 540;
+      var top = 250;
       var height = 220;
       var size;
       p.fill(CONFIG.accent);
@@ -185,12 +167,8 @@
       p.textSize(size);
       p.fill(0);
       p.textAlign(p.CENTER, p.BASELINE);
-      p.text('SE BUSCA', p.width / 2, top + height / 2 + size * 0.36);
+      drawText('SE BUSCA', p.width / 2, top + height / 2 + size * 0.36);
       tracking(0);
-    }
-
-    function region(rect, w, h) {
-      return { x: rect.x * w, y: rect.y * h, w: rect.w * w, h: rect.h * h };
     }
 
     function drawPhoto(box) {
@@ -206,23 +184,39 @@
       p.image(photo, box.x, box.y, box.w, box.h, (photo.width - sw) / 2, (photo.height - sh) / 2, sw, sh);
     }
 
-    function card() {
-      var c = CONFIG.card;
-      var w = c.width;
-      var h = template ? w * template.height / template.width : w * 5 / 8;
-      p.push();
-      p.translate(p.width / 2, c.top + h / 2);
-      p.rotate(p.radians(c.tilt));
-      p.translate(-w / 2, -h / 2);
-      /* La foto va debajo: el hueco de la plantilla es transparente y conserva su sombra. */
-      drawPhoto(region(c.photo, w, h));
-      if (template) { p.image(template, 0, 0, w, h); }
+    function portrait() {
+      var c = CONFIG.portrait;
+      drawPhoto({ x: (p.width - c.width) / 2, y: c.top, w: c.width, h: c.height });
+    }
+
+    function profileDetails() {
+      var name = profile.name || CONFIG.unknownName;
+      var lines;
+      var size = 44;
+      var leading;
+      var baseline;
+      var i;
+      p.textFont(CONFIG.fontHeading);
+      p.textAlign(p.CENTER, p.BASELINE);
+      tracking(0);
+      while (size > 14) {
+        p.textSize(size);
+        lines = wrap(name, p.width - CONFIG.margin * 2);
+        if (lines.length <= 2) { break; }
+        size -= 1;
+      }
+      p.textSize(size);
+      lines = wrap(name, p.width - CONFIG.margin * 2);
+      leading = size * 1.15;
+      baseline = lines.length === 1 ? 1015 : 990;
+      p.fill(255);
+      for (i = 0; i < lines.length; i += 1) {
+        drawText(lines[i], p.width / 2, baseline + i * leading);
+      }
       p.textFont(CONFIG.fontBody);
-      p.textAlign(p.LEFT, p.BASELINE);
-      p.fill(CONFIG.cardInk);
-      textInBox(profile.name || CONFIG.unknownName, region(c.name, w, h), 34, 2);
-      textInBox(formatBirth(profile.birth), region(c.birth, w, h), 30, 1);
-      p.pop();
+      p.textSize(28);
+      p.fill(CONFIG.muted);
+      drawText('Fecha de nacimiento: ' + formatBirth(profile.birth), p.width / 2, lines.length === 1 ? 1075 : 1095);
     }
 
     function notice() {
@@ -234,13 +228,13 @@
       p.textAlign(p.LEFT, p.BASELINE);
       p.fill(255);
       lines = wrap('Visto por última vez el 2 de octubre de 1968 en la Plaza de las Tres Culturas, Tlatelolco.', p.width - m * 2);
-      for (i = 0; i < lines.length; i += 1) { p.text(lines[i], m, 1420 + i * 42); }
+      for (i = 0; i < lines.length; i += 1) { drawText(lines[i], m, 1440 + i * 42); }
     }
 
     function qrBlock() {
       var m = CONFIG.margin;
-      var size = 190;
-      var top = 1500;
+      var size = 170;
+      var top = 1530;
       var url = siteUrl();
       var count;
       var cell;
@@ -264,37 +258,37 @@
       p.textAlign(p.LEFT, p.BASELINE);
       p.textFont(CONFIG.fontHeading);
       tracking(52);
-      p.textSize(52);
+      p.textSize(40);
       p.fill(255);
-      p.text('Escanea y', textX, top + 62);
-      p.text('conoce su historia.', textX, top + 118);
+      drawText('Escanea y', textX, top + 52);
+      drawText('conoce la historia.', textX, top + 102);
       tracking(0);
       p.textFont(CONFIG.fontBody);
       p.fill(CONFIG.muted);
       p.textSize(fitSize(displayUrl(url), p.width - m - textX, 26));
-      p.text(displayUrl(url), textX, top + size - 8);
+      drawText(displayUrl(url), textX, top + size - 8);
     }
 
     function footer() {
       var m = CONFIG.margin;
       p.stroke(CONFIG.line);
       p.strokeWeight(2);
-      p.line(m, 1770, p.width - m, 1770);
+      p.line(m, 1730, p.width - m, 1730);
       p.noStroke();
       p.textFont(CONFIG.fontBody);
       p.textSize(28);
       p.textAlign(p.LEFT, p.BASELINE);
       p.fill(CONFIG.accent);
-      p.text('NI PERDÓN NI OLVIDO.', m, 1820);
+      drawText('NI PERDÓN NI OLVIDO.', m, 1770);
       p.textAlign(p.RIGHT, p.BASELINE);
       p.fill(CONFIG.muted);
-      p.text('#2DeOctubreNoSeOlvida', p.width - m, 1820);
+      drawText('#2DeOctubreNoSeOlvida', p.width - m, 1770);
     }
 
     /* ---------- exportación ---------- */
 
     function ready() {
-      return Boolean(template && photo && fontsReady);
+      return Boolean(photo && fontsReady);
     }
 
     function setEnabled(enabled) {
@@ -336,7 +330,7 @@
       profile.url = detail.url || CONFIG.fallbackPhoto;
       profile.name = detail.anonymous ? '' : (detail.name || '').replace(/\s+/g, ' ').trim();
       profile.birth = detail.anonymous ? '' : detail.birth || '';
-      container.setAttribute('aria-label', 'Cartel «Se busca» de ' + (profile.name || CONFIG.unknownName) + ', con su credencial y un código QR al sitio.');
+      container.setAttribute('aria-label', 'Cartel «Se busca» de ' + (profile.name || CONFIG.unknownName) + ', con foto, nombre, fecha de nacimiento y un código QR al sitio.');
       if (!started) { return; }
       setEnabled(false);
       loadPhoto(profile.url);
@@ -354,10 +348,6 @@
         qr.addData(siteUrl());
         qr.make();
       }
-      p.loadImage(CONFIG.template, function (image) {
-        template = image;
-        p.redraw();
-      });
       loadPhoto(profile.url);
       if (document.fonts && document.fonts.load) {
         Promise.all([
@@ -373,9 +363,10 @@
       p.background(0);
       grain();
       header();
-      title();
       band();
-      card();
+      portrait();
+      profileDetails();
+      title();
       notice();
       qrBlock();
       footer();
@@ -431,7 +422,7 @@
       return;
     }
     navigator.share(data).then(function () {
-      message('¡Gracias por compartir! La memoria continúa contigo.');
+      message('¡Gracias por compartir!');
     }).catch(function (error) {
       if (error && error.name === 'AbortError') { return; }
       message('No se pudo compartir. Descarga el cartel y súbelo a tu historia.', true);

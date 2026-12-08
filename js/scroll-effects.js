@@ -40,11 +40,13 @@
     var limit;
     var active;
     var rect;
+    var targets;
     var target;
     var animations;
     var animation;
     var progress;
     var i;
+    var j;
     if (!this.enabled || !this.dirty) { return; }
     this.dirty = false;
     height = window.innerHeight;
@@ -62,16 +64,19 @@
     if (this.reduced.matches || !document.documentElement.classList.contains('has-motion')) { return; }
     for (i = 0; i < this.tracks.length; i += 1) {
       rect = this.tracks[i].getBoundingClientRect();
-      target = this.tracks[i].querySelector('[data-motion]');
-      if (!target || rect.top > height * 1.15 || rect.bottom < -height * 0.15) { continue; }
-      if (target.getAttribute('data-motion') === 'reveal') {
-        if (rect.top < height * 0.9) { target.classList.add('is-visible'); }
-      } else {
-        animations = target.getAnimations();
-        animation = animations[0];
-        if (animation) {
-          progress = Math.min(1, Math.max(0, (height - rect.top) / (height + rect.height)));
-          animation.currentTime = progress * animation.effect.getTiming().duration;
+      targets = this.tracks[i].querySelectorAll('[data-motion]');
+      if (!targets.length || rect.top > height * 1.15 || rect.bottom < -height * 0.15) { continue; }
+      progress = Math.min(1, Math.max(0, (height - rect.top) / (height + rect.height)));
+      for (j = 0; j < targets.length; j += 1) {
+        target = targets[j];
+        if (target.getAttribute('data-motion') === 'reveal') {
+          if (rect.top < height * 0.9) { target.classList.add('is-visible'); }
+        } else {
+          animations = target.getAnimations();
+          animation = animations[0];
+          if (animation) {
+            animation.currentTime = progress * animation.effect.getTiming().duration;
+          }
         }
       }
     }
