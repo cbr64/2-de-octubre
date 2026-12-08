@@ -3,7 +3,6 @@
 
   var dialog = document.getElementById('preloader');
   var introScene = document.getElementById('intro-scene');
-  var editPhoto = document.getElementById('edit-photo');
   var heroVideo = document.getElementById('hero-video');
   var staticVideo = document.getElementById('final-static-video');
   var staticPoster = document.querySelector('.poster');
@@ -602,10 +601,7 @@
     if (entered) { effects.start(); }
     scheduleFrame();
   });
-  document.addEventListener('profile:ready', function (event) {
-    document.getElementById('profile-photo').src = event.detail.url;
-    editPhoto.hidden = false;
-    document.querySelector('.site-header').classList.add('has-profile');
+  document.addEventListener('profile:ready', function () {
     if (!entered) {
       entered = true;
       zoomOnEntry = true;
@@ -656,7 +652,6 @@
 
   if (typeof dialog.showModal === 'function') {
     gate = new window.PhotoGate(dialog);
-    editPhoto.addEventListener('click', function () { gate.open(); });
     if (introScene) {
       dialog.classList.add('is-intro');
       loadIntroAssets();
