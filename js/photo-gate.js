@@ -67,6 +67,7 @@
 
   PhotoGate.prototype.bind = function () {
     var self = this;
+    this.placeholder.addEventListener('click', function () { self.input.click(); });
     this.input.addEventListener('change', function () {
       var file = self.input.files[0];
       if (file) { self.loadFile(file); }

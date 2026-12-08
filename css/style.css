@@ -140,7 +140,7 @@ strong { color: var(--color-accent); }
 .preloader::backdrop { background: var(--color-paper); }
 .gate-video { position: fixed; inset: 0; z-index: -1; width: 100vw; height: 100vh; object-fit: cover; pointer-events: none; }
 .gate-layout { display: grid; grid-template-columns: 1fr 1fr; gap: var(--section-space); align-items: center; min-height: 100%; max-width: var(--gate-width); margin: 0 auto; }
-.gate-intro { align-self: center; display: block; width: 100%; padding: 0; animation: credential-float 6s ease-in-out infinite; }
+.gate-intro { align-self: center; display: grid; gap: var(--space-4); width: 100%; padding: 0; animation: credential-float 6s ease-in-out infinite; }
 .credential-card { position: relative; width: 100%; max-width: 40rem; margin-inline: auto; aspect-ratio: 8 / 5; transition: transform 280ms var(--motion-ease); }
 .credential-card:hover, .credential-card:focus-within { transform: scale(1.015); }
 @keyframes credential-float {
@@ -151,7 +151,9 @@ strong { color: var(--color-accent); }
 }
 .credential-template { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: fill; }
 .credential-photo { position: absolute; top: 20.2%; left: 58%; display: grid; place-items: center; width: 27.75%; height: 44.8%; border: 0; background: #000; overflow: hidden; }
-.credential-photo .portrait-placeholder { color: #fff; font-size: clamp(1.5rem, 5vw, 3rem); }
+.credential-photo .portrait-placeholder { width: 100%; height: 100%; padding: 0; border: 0; background: transparent; color: #fff; font-size: clamp(1.5rem, 5vw, 3rem); }
+.credential-photo .portrait-placeholder:hover, .credential-photo .portrait-placeholder:focus-visible { color: var(--color-accent); }
+.credential-photo .portrait-placeholder:focus-visible { outline: 0; box-shadow: inset 0 0 0 3px var(--color-accent); }
 .credential-name-box, .credential-birth-box { position: absolute; left: 11.5%; width: 42.75%; height: 15.6%; }
 .credential-name-box { top: 45.6%; display: grid; place-items: center; }
 .credential-birth-box { top: 72.4%; height: 15.4%; }

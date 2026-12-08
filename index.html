@@ -50,14 +50,6 @@
         <div class="gate-form">
           <h2 id="gate-title">Dale un rostro<br>a la memoria.</strong></h2>
           <p id="gate-description">Agrega una foto, tu nombre o tu fecha de nacimiento. Lo que falte quedará en blanco; también puedes continuar sin compartir datos.</p>
-          <div class="button-row">
-            <label class="button button-secondary file-button" for="photo-input">Elegir foto
-              <input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-help photo-status">
-            </label>
-            <button class="button button-secondary" id="camera-button" type="button">Usar cámara</button>
-            <button class="button button-secondary" id="capture-button" type="button" hidden>Tomar foto</button>
-            <button class="button button-secondary" id="stop-camera-button" type="button" hidden>Cerrar cámara</button>
-          </div>
           <p class="caption" id="photo-help">JPG, PNG o WebP · Hasta 10 MB.<br>Tu foto permanece en este navegador y se elimina al salir.</p>
           <p class="status" id="photo-status" role="status" aria-live="polite" aria-atomic="true"></p>
           <button class="button button-primary" id="enter-button" type="submit" disabled>Comenzar recorrido</button>
@@ -68,7 +60,7 @@
           <div class="credential-card">
             <img class="credential-template" src="img/credencial.png" alt="Plantilla de credencial de estudiante">
             <div class="portrait-frame credential-photo">
-              <span class="portrait-placeholder" id="portrait-placeholder" aria-hidden="true">+</span>
+              <button class="portrait-placeholder" id="portrait-placeholder" type="button" aria-label="Elegir foto">+</button>
               <img class="portrait" id="photo-preview" alt="Vista previa de tu foto en la credencial" hidden>
               <video class="portrait camera-preview" id="camera-preview" autoplay playsinline muted aria-label="Vista previa de la cámara en la credencial" hidden></video>
             </div>
@@ -78,6 +70,14 @@
             <div class="credential-birth-box">
               <input class="credential-birth" id="credential-birth" name="birthDate" type="date" autocomplete="bday" aria-label="Fecha de nacimiento">
             </div>
+          </div>
+          <div class="button-row">
+            <label class="button button-secondary file-button" for="photo-input">Elegir foto
+              <input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-help photo-status">
+            </label>
+            <button class="button button-secondary" id="camera-button" type="button">Usar cámara</button>
+            <button class="button button-secondary" id="capture-button" type="button" hidden>Tomar foto</button>
+            <button class="button button-secondary" id="stop-camera-button" type="button" hidden>Cerrar cámara</button>
           </div>
         </div>
       </form>
